@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2 Players Dice Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background-image: url(https://i.pinimg.com/736x/75/65/c1/7565c1d0e800cfa83dd419fcc34c75db.jpg);
+    }
+        @media (max-width: 600px) {
+      body {
+        font-size: 14px;
+      }
+
+      .board {
+        flex-direction: column;   /* Players upar neeche aa jayenge */
+        gap: 20px;
+      }
+
+      .dice-box {
+        width: 120px;
+        height: 120px;
+      }
+
+      .dice-box img {
+        width: 80px;
+      }
+
+      button {
+        width: 90%;
+        font-size: 16px;
+      }
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .board {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 20px;
+    }
+
+    .player {
+      text-align: center;
+    }
+
+    .dice-box {
+      width: 150px;
+      height: 150px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      margin-bottom: 10px;
+      transition: transform 0.3s;
+    }
+
+    .dice-box img {
+      width: 100px;
+    }
+
+    .highlight {
+      border: 6px solid gold;
+      transform: scale(1.1);
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 2 Players Dice Game 🎲</h1>
+
+  <div class="board">
+    <div class="player">
+      <div id="dabba1" class="dice-box">
+        <img id="dice1" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Dice-1-b.svg">
+      </div>
+      <h2>Player 1</h2>
+    </div>
+
+    <div class="player">
+      <div id="dabba2" class="dice-box">
+        <img id="dice2" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Dice-1-b.svg">
+      </div>
+      <h2>Player 2</h2>
+    </div>
+  </div>
+
+  <button onclick="rollDice()">🎲 Roll Dice (Both Players)</button>
+  <button onclick="rollOne()">🎲 Roll Player 1</button>
+  <button onclick="rollTwo()">🎲 Roll Player 2</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    function rollDice() {
+      let num1 = Math.ceil(Math.random() * 6);
+      let num2 = Math.ceil(Math.random() * 6);
+
+      document.getElementById("dice1").src = getDiceImage(num1);
+      document.getElementById("dice2").src = getDiceImage(num2);
+
+      let result = "";
+      if (num1 > num2) {
+        highlightWinner("dabba1");
+        result = "🏆 Player 1 Wins!";
+      } else if (num2 > num1) {
+        highlightWinner("dabba2");
+        result = "🏆 Player 2 Wins!";
+      } else {
+        result = "🤝 It's a Draw!";
+      }
+
+      document.getElementById("result").innerText = result;
+    }
+
+    function rollOne() {
+      let num1 = Math.ceil(Math.random() * 6);
+      document.getElementById("dice1").src = getDiceImage(num1);
+    }
+
+    function rollTwo() {
+      let num2 = Math.ceil(Math.random() * 6);
+      document.getElementById("dice2").src = getDiceImage(num2);
+    }
+
+    function getDiceImage(num) {
+      switch(num) {
+        case 1: return "https://upload.wikimedia.org/wikipedia/commons/1/1b/Dice-1-b.svg";
+        case 2: return "https://upload.wikimedia.org/wikipedia/commons/5/5f/Dice-2-b.svg";
+        case 3: return "https://upload.wikimedia.org/wikipedia/commons/b/b1/Dice-3-b.svg";
+        case 4: return "https://upload.wikimedia.org/wikipedia/commons/f/fd/Dice-4-b.svg";
+        case 5: return "https://upload.wikimedia.org/wikipedia/commons/0/08/Dice-5-b.svg";
+        case 6: return "https://upload.wikimedia.org/wikipedia/commons/2/26/Dice-6-b.svg";
+      }
+    }
+
+    function highlightWinner(id) {
+      document.getElementById("dabba1").classList.remove("highlight");
+      document.getElementById("dabba2").classList.remove("highlight");
+
+      document.getElementById(id).classList.add("highlight");
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
